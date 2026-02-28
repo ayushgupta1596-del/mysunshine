@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sunshine</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #e8a020;
+    --deep: #7a3e00;
+    --cream: #fff8ed;
+    --soft: #fdecc8;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+  }
+
+  /* Soft background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(255, 200, 80, 0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(255, 150, 50, 0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(255, 220, 100, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Floating petals */
+  .petal {
+    position: fixed;
+    font-size: 1.4rem;
+    animation: floatDown linear infinite;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes floatDown {
+    0%   { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Card */
+  .card {
+    position: relative;
+    z-index: 1;
+    background: white;
+    border-radius: 24px;
+    padding: 56px 52px 48px;
+    max-width: 520px;
+    width: 90vw;
+    box-shadow:
+      0 2px 6px rgba(0,0,0,0.04),
+      0 12px 40px rgba(200, 120, 0, 0.12),
+      0 0 0 1px rgba(232, 160, 32, 0.15);
+    text-align: center;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    border-radius: 24px 24px 0 0;
+    background: linear-gradient(90deg, #ffb703, #fb8500, #ffb703);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease infinite;
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Pages */
+  .page {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .page.active { display: flex; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    line-height: 1.5;
+    color: #2c1a00;
+    font-weight: 400;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--deep);
+  }
+
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    border-radius: 2px;
+  }
+
+  .subtext {
+    font-size: 0.9rem;
+    color: #a07040;
+    line-height: 1.7;
+  }
+
+  /* Progress dots */
+  .dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #e8d0a0;
+    transition: background 0.4s ease, transform 0.3s ease;
+  }
+
+  .dot.active {
+    background: var(--gold);
+    transform: scale(1.3);
+  }
+
+  /* Button */
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    border: none;
+    border-radius: 100px;
+    background: linear-gradient(135deg, #ffb703, #fb8500);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(251, 133, 0, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(251, 133, 0, 0.45);
+  }
+
+  button:active { transform: scale(0.97); }
+
+  /* Page 3 special finish */
+  .stamp {
+    display: inline-block;
+    border: 2.5px solid var(--gold);
+    border-radius: 8px;
+    padding: 6px 18px;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+    transform: rotate(-2deg);
+    margin-top: 4px;
+  }
+
+  .heart-burst {
+    font-size: 2rem;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.15); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<script>
+  const emojis = ['🌻','🌻','🌻','💛','🌻'];
+  for (let i = 0; i < 14; i++) {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (0.9 + Math.random() * 1.2) + 'rem';
+    el.style.animationDuration = (8 + Math.random() * 10) + 's';
+    el.style.animationDelay = (Math.random() * 12) + 's';
+    document.body.appendChild(el);
+  }
+</script>
+
+<div class="card">
+
+  <!-- Progress dots -->
+  <div class="dots" style="margin-bottom: 8px;">
+    <div class="dot active" id="dot1"></div>
+    <div class="dot" id="dot2"></div>
+    <div class="dot" id="dot3"></div>
+  </div>
+
+  <!-- PAGE 1 -->
+  <div id="page1" class="page active">
+    <span class="eyebrow">☀️ Morning Bulletin</span>
+    <div class="divider"></div>
+    <div style="font-size: 2.2rem; letter-spacing: 8px;">🌻🌻🌻</div>
+    <h1>Good Morning,<br><em>My Sunshine</em> 🌻</h1>
+    <p class="subtext">A very important message has been<br>prepared for your attention.</p>
+    <button onclick="nextPage(2)">Open Message →</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div id="page2" class="page">
+    <span class="eyebrow">📰 Breaking News</span>
+    <div class="divider"></div>
+    <div style="font-size: 1.6rem;">🌻</div>
+    <h1>Sources confirm that Ayush is<br><em>very</em> attracted to you.</h1>
+    <p class="subtext">
+      Experts note his phrasing skills are a work in progress.<br>
+      Further updates are forthcoming.
+    </p>
+    <button onclick="nextPage(3)">See Official Statement →</button>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div id="page3" class="page">
+    <span class="eyebrow">📋 Official Statement</span>
+    <div class="divider"></div>
+    <div class="heart-burst">🌻</div>
+    <h1>You are <em>dangerously</em> pretty.<br>He is slightly obsessed.</h1>
+    <div class="stamp">Case Closed ✓</div>
+    <p class="subtext" style="margin-top: 8px; font-size: 0.82rem;">
+      This has been a production of Ayush's heart.<br>No further comment will be issued.
+    </p>
+    <div style="font-size: 1.4rem; letter-spacing: 6px;">🌻🌻🌻</div>
+  </div>
+
+</div>
+
+<script>
+  function nextPage(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+    document.getElementById('page' + n).classList.add('active');
+    document.getElementById('dot' + n).classList.add('active');
+  }
+</script>
+</body>
+</html>
